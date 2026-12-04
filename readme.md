@@ -16,15 +16,15 @@ python -m trainer.train_dit
 DiT 使用 **AdaLN（Adaptive Layer Normalization）+ Transformer** 结构：图像被切分为 patch，同时将时间步 t 和类别标签作为条件注入网络。训练目标为Conditional Flow Match Loss，并融入了 Classifier-Free Guidance (CFG) 训练逻辑。
 
 **CFM (Conditional Flow Matching) Loss:**
-$$
+```math
 \mathcal{L}_{\text{CFM}}^{\text{CFG}}(\theta) = \mathbb{E}_{z,y\sim p_{\text{data}}(z,y), x_t\sim p(\cdot|z), t\sim \text{unif}} \left[ \| u_t^\theta(x|y) - u_t^{\text{target}}(x|z) \|^2 \right],\text{replace y=}\varnothing \text{ with prob }η
-$$
+```
 
 **Conditional Vector Field (高斯噪声路径的目标向量场):**
-$$
+```math
 u_t^{\text{target}}(x|z) = \left(\dot{\alpha}_t - \frac{\dot{\beta}_t}{\beta_t}\alpha_t\right)z + \frac{\dot{\beta}_t}{\beta_t}x
-$$
-其中，$z$为目标图像，$y$为图像数字label，$x_t$为加噪图像，$\alpha_t$和$\beta_t$为路径scheduler系数，$\dot \alpha_t$和$\dot \beta_t$为对应导数。
+```
+其中，$`z`$为目标图像，$`y`$为图像数字label，$`x_t`$为加噪图像，$`\alpha_t`$和$`\beta_t`$为路径scheduler系数，$`\dot{\alpha}_t`$和$`\dot{\beta}_t`$为对应导数。
 
 **不同 Guidance Scale 的生成结果：**
 ![不同guidance生成结果](results/dit_step_009500_output.png)
@@ -39,13 +39,13 @@ python -m trainer.train_vae
 VAE 的 Loss 包含 Reconstruction Loss (重构损失) 和 KL Prior Loss (先验 KL 损失)，均对所有维度求平均。
 
 **VAE Loss:**
-$$
+```math
 \mathcal{L}_{\text{VAE}}(\phi, \theta) = \mathcal{L}_{\text{VAE-Recon}}(\phi, \theta) + \beta \mathcal{L}_{\text{VAE-Prior}}(\phi)
-$$
-$$
+```
+```math
 \mathcal{L}_{\text{VAE}}(\phi, \theta) = \frac{1}{B} \sum_{i=1}^B \frac{1}{K} \sum_{i=1}^K \left[ \frac{1}{2\sigma_\theta^2} \| x - \mu_\theta(\mu_\phi(x) + \sigma_\phi(x)\epsilon) \|^2 + \frac{\beta}{2} \left( \sigma_\phi^2(x) - \log \sigma_\phi^2(x) - 1 + \mu_\phi^2(x) \right) \right]
-$$
-其中，$\phi$ 为encoder参数，$\theta$ 为decoder参数。
+```
+其中，$`\phi`$ 为encoder参数，$`\theta`$ 为decoder参数。
 
 **关于 `beta` 的消融实验对比**
 *   **`beta = 5`**：KL 损失小，重构出的线条更锐利，但在隐空间做插值时，中间容易出现崩坏的奇怪符号。
