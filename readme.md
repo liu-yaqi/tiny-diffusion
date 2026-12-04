@@ -20,6 +20,7 @@ DiT 使用 **AdaLN（Adaptive Layer Normalization）+ Transformer** 结构：图
 \mathcal{L}_{\text{CFM}}^{\text{CFG}}(\theta) = \mathbb{E}_{z,y\sim p_{\text{data}}(z,y), x_t\sim p(\cdot|z), t\sim \text{unif}} \left[ \| u_t^\theta(x|y) - u_t^{\text{target}}(x|z) \|^2 \right],\text{replace y=}\varnothing \text{ with prob }η
 ```
 
+
 **Conditional Vector Field (高斯噪声路径的目标向量场):**
 ```math
 u_t^{\text{target}}(x|z) = \left(\dot{\alpha}_t - \frac{\dot{\beta}_t}{\beta_t}\alpha_t\right)z + \frac{\dot{\beta}_t}{\beta_t}x
@@ -62,7 +63,7 @@ VAE 的 Loss 包含 Reconstruction Loss (重构损失) 和 KL Prior Loss (先验
 python -m trainer.train_latent_dit --vae_path vae.pt
 ```
 
-使用 `beta=10` 的 VAE 隐空间（Latent Space）进行图像生成。将图片压缩至低维隐空间，极大降低了模型的学习复杂度。生成时，DiT 先在隐空间中采样，然后利用 VAE Decoder 解码回图像。**VAE 的表现决定了最终生成的质量上限。**
+使用 `beta=10` 的 VAE 模型将图片压缩至低维隐空间，降低生成模型学习复杂度。生成图像时时，DiT 先在隐空间中采样生成，然后利用 VAE Decoder 解码回图像。VAE 的表现对生成质量有决定性影响！
 相比于直接在像素空间训练，Latent 空间因为 Token 数量骤减，整体训练速度提升了约 **1.5 倍**。
 
 **不同 Guidance Scale 的生成结果：**
@@ -71,7 +72,7 @@ python -m trainer.train_latent_dit --vae_path vae.pt
 
 **不同训练步数效果对比 (Latent DiT vs Pixel DiT)**
 
-Pixel DiT初期边毛刺更多，训练时间内变成后变清晰锐利，Latent DiT初期边缘就比较平滑但是有轻微虚影。
+Pixel DiT初期边毛刺更多，随着后续不断训练变清晰锐利，Latent DiT初期边缘就比较平滑但是有轻微虚影。
 
 <details>
 <summary><b>训练 5000 步 </b></summary>
