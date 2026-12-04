@@ -3,11 +3,9 @@
 
 本项目是 **Flow Matching（Rectified Flow）** 的轻量级实验复现仓库，用来理解 SD3 背后的核心生成范式：基于流的条件生成、DiT 架构、Classifier-Free Guidance（CFG）以及 VAE 隐空间建模。
 
-代码参考 MIT 课程 *Introduction to Flow Matching and Diffusion Models* 的练习框架。
+当前以 MNIST 数字生成为基准，同时提供 **Pixel 空间** 和 **Latent 空间** 两条对照实验链路，对比两种建模方式的收敛速度、生成效果与采样特性。代码主框架参考 MIT 课程 [Introduction to Flow Matching and Diffusion Models](https://diffusion.csail.mit.edu/2026/index.html) 的练习框架。
 
-当前以 MNIST 数字生成为基准，同时提供 **Pixel 空间** 和 **Latent 空间** 两条对照实验链路，方便对比两种建模方式的收敛速度、生成效果与采样特性。
-
-后续计划：多模态条件输入：接入文本编码器，支持文生图、图生图条件；MM-DiT：扩展为多模态扩散 Transformer，实现文本与图像 token 的联合注意力。
+后续计划👉多模态条件输入，接入文本编码器，支持文生图、图生图条件；MM-DiT，扩展为多模态扩散 Transformer，实现文本与图像 token 的联合注意力。
 
 
 ## 1. DiT Flow（像素空间）
@@ -15,7 +13,7 @@
 python -m trainer.train_dit
 ```
 
-DiT 使用 **AdaLN（Adaptive Layer Normalization）+ Transformer** 结构：图像被切分为 patch，同时将时间步 t 和类别标签作为条件注入网络。训练目标为Conditional Flow Match Loss，并融入了 Classifier-Free Guidance (CFG) 的训练逻辑。
+DiT 使用 **AdaLN（Adaptive Layer Normalization）+ Transformer** 结构：图像被切分为 patch，同时将时间步 t 和类别标签作为条件注入网络。训练目标为Conditional Flow Match Loss，并融入了 Classifier-Free Guidance (CFG) 训练逻辑。
 
 **CFM (Conditional Flow Matching) Loss:**
 $$
